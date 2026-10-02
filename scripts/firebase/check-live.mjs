@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict'
+const input = process.argv[2]
+if (!input) throw new Error('Usage: node scripts/firebase/check-live.mjs https://PROJECT.web.app/')
+const url = new URL(input)
+assert.equal(url.protocol, 'https:', 'Use the published HTTPS address')
+assert(!url.username && !url.password, 'Do not place credentials in the URL')
+const page = await fetch(url, { signal: AbortSignal.timeout(15_000) })
+assert.equal(page.status, 200, 'Home page is unavailable')
+assert.equal(new URL(page.url).origin, url.origin, 'Unexpected cross-origin redirect')
+assert.equal(page.headers.get('x-content-type-options'), 'nosniff')
+assert.equal(page.headers.get('x-frame-options'), 'DENY')
+assert.match(page.headers.get('content-security-policy') || '', /frame-ancestors 'none'/)
+assert.match(page.headers.get('cache-control') || '', /no-cache/)
+const html = await page.text()
+assert(!html.includes('/@vite/client'), 'Development server must not be published')
+const script = html.match(/<script[^>]+src="([^"]+)"/)
+assert(script, 'Built entry script is missing')
+const assetURL = new URL(script[1], page.url)
+assert.equal(assetURL.origin, url.origin)
+const asset = await fetch(assetURL, { signal: AbortSignal.timeout(15_000) })
+assert.equal(asset.status, 200)
+assert.match(asset.headers.get('content-type') || '', /javascript/)
+assert.match(asset.headers.get('cache-control') || '', /immutable/)
+console.log(
+  'Published HTML, entry script, cache and security headers passed. Verify photo submission and administrator approval in separate browsers next.',
+)

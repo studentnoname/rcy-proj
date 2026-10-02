@@ -1,0 +1,19 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "submissions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teamId", "order": "ASCENDING" },
+        { "fieldPath": "missionId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "requestLimits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "submissions", "fieldPath": "note", "indexes": [] },
+    { "collectionGroup": "submissions", "fieldPath": "proofPath", "indexes": [] },
+    { "collectionGroup": "submissions", "fieldPath": "rejectionReason", "indexes": [] }
+  ]
+}

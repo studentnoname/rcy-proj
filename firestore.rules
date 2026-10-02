@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All data access is mediated by callable functions, including public projections.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

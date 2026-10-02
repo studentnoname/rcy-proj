@@ -1,0 +1,87 @@
+{
+  "name": "rcy-chinba-missions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12 <23"
+  },
+  "scripts": {
+    "clean:generated": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/maintenance/clean-generated.ps1",
+    "backup:free": "node scripts/free/backup.mjs",
+    "restore:verify": "node scripts/free/restore.mjs",
+    "migrate:free": "node scripts/free/migrate.mjs",
+    "reset:catalog": "node scripts/free/reset-catalog.mjs",
+    "test:free-capacity": "node scripts/test/supabase-capacity.mjs",
+    "reconcile:free": "node scripts/free/reconcile.mjs",
+    "photos:expire": "node scripts/free/photo-retention.mjs",
+    "check:edge": "deno check --frozen --config supabase/functions/rcy-submit/deno.json supabase/functions/rcy-submit/index.ts supabase/functions/rcy-proof/index.ts",
+    "test:free-build": "node scripts/free/check-build.mjs",
+    "test:free-browser": "playwright test --config playwright.free.config.ts",
+    "build:free": "npm run typecheck && node scripts/free/build.mjs",
+    "deploy:free": "node scripts/free/deploy.mjs",
+    "test:supabase": "node --test scripts/test/supabase*.test.mjs",
+    "check:deploy": "node scripts/firebase/check-deployment.mjs",
+    "build:firebase": "npm run typecheck && node scripts/firebase/prepare-firebase.mjs",
+    "prepare:deploy": "npm run check && npm run test:server && npm run test:tooling && npm run build:firebase",
+    "test:tooling": "node --test scripts/test/*.test.mjs",
+    "test:capacity": "node functions/test/capacity.integration.mjs",
+    "test:firebase-build": "node scripts/firebase/check-firebase-build.mjs",
+    "setup:firebase": "node scripts/firebase/setup-firebase.mjs",
+    "emulators": "node scripts/local/emulators.mjs",
+    "seed:local": "node scripts/local/seed-local.mjs",
+    "dev:local": "node scripts/local/dev-local.mjs",
+    "test:server": "npm --prefix functions test",
+    "test:integration": "node scripts/local/check-emulators.mjs",
+    "backup:local": "node scripts/local/backup-local.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:dist": "node scripts/static/verify-dist.mjs",
+    "check": "npm run format:check && npm test && npm run build && npm run check:dist && npm run test:e2e",
+    "release:prepare": "npm run check && node scripts/static/package-release.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.0",
+    "@lucide/vue": "^1.44.0",
+    "@supabase/supabase-js": "^2.116.0",
+    "firebase": "^12.19.0",
+    "vue": "^3.5.42",
+    "vue-router": "^4.6.4"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.5",
+    "basic-ftp": "6.2.1",
+    "fast-uri": "3.1.8",
+    "gaxios": {
+      "uuid": "11.1.1"
+    },
+    "@opentelemetry/core": "^2.8.0",
+    "stream-json": "3.7.0",
+    "firebase-tools": {
+      "csv-parse": "7.0.2"
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@electric-sql/pglite": "^0.5.8",
+    "@napi-rs/keyring": "^2.1.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.2",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "deno": "2.9.6",
+    "firebase-tools": "^15.32.1",
+    "jpeg-js": "^0.4.4",
+    "prettier": "^3.9.6",
+    "supabase": "^2.117.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.0",
+    "vue-tsc": "^3.3.11"
+  }
+}

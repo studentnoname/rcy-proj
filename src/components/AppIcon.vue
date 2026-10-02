@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowLeft,
+  Camera,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Circle,
+  Clock3,
+  Compass,
+  Flower2,
+  Gamepad2,
+  Heart,
+  ImagePlus,
+  Info,
+  Leaf,
+  MapPin,
+  Music2,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  Users,
+  X,
+  BookOpen,
+  RefreshCw,
+} from '@lucide/vue'
+const icons = {
+  arrow: ArrowRight,
+  diagonal: ArrowUpRight,
+  back: ArrowLeft,
+  camera: Camera,
+  check: Check,
+  cleared: CheckCircle2,
+  down: ChevronDown,
+  available: Circle,
+  clock: Clock3,
+  compass: Compass,
+  flower: Flower2,
+  game: Gamepad2,
+  heart: Heart,
+  upload: ImagePlus,
+  info: Info,
+  leaf: Leaf,
+  pin: MapPin,
+  music: Music2,
+  search: Search,
+  shield: ShieldCheck,
+  sparkles: Sparkles,
+  trophy: Trophy,
+  users: Users,
+  close: X,
+  book: BookOpen,
+  refresh: RefreshCw,
+}
+withDefaults(defineProps<{ name: keyof typeof icons; size?: number }>(), { size: 20 })
+</script>
+
+<template>
+  <component :is="icons[name]" :size="size" :stroke-width="1.8" aria-hidden="true" />
+</template>

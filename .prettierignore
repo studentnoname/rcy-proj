@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-firebase
+dist-free
+supabase/.temp
+artifacts
+package-lock.json
+AGENTS.md
+functions/node_modules
+functions/package-lock.json
+.firebase
+firebase-export-*

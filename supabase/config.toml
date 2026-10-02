@@ -1,0 +1,11 @@
+project_id = "rcy-proj"
+
+[functions.rcy-submit]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/rcy-submit/index.ts"
+
+[functions.rcy-proof]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/rcy-proof/index.ts"

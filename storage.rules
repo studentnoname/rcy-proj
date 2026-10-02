@@ -1,0 +1,7 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Original/processed proofs are never exposed by public download tokens.
+    match /{path=**} { allow read, write: if false; }
+  }
+}
