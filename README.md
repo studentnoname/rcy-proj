@@ -112,7 +112,7 @@ npm.cmd run release:prepare
 
 ## Git / GitHub
 
-현재 기능 브랜치는 `feature/mock-mvp`입니다. Git 작성자와 원격 저장소가 설정되어 있지 않아, 최초 커밋·push·원격 Issue·PR 생성·공개 배포는 실행하지 않았습니다. 사용자 Git 이름·이메일과 대상 저장소를 설정한 뒤 기능별 이력을 남기면 됩니다. 작업 항목은 [docs/WORK_ITEMS.md](docs/WORK_ITEMS.md), PR 작성 양식은 `.github/pull_request_template.md`에 준비했습니다.
+비공개 GitHub 저장소 `studentnoname/rcy-proj`를 원격 작업 공간으로 사용합니다. 개발은 `feature/*`, `fix/*` 브랜치에서 진행하고 검사를 통과한 변경만 `main`에 반영합니다. 관리자 자격 증명, 환경 변수, 백업과 빌드 결과는 `.gitignore`로 제외합니다. 작업 항목은 [docs/WORK_ITEMS.md](docs/WORK_ITEMS.md), PR 작성 양식은 `.github/pull_request_template.md`에 준비했습니다.
 
 GitHub Actions에는 자동 검사 워크플로와 수동 Pages 배포 워크플로를 포함했습니다. 실제 저장소에서 Pages 소스를 GitHub Actions로 설정한 후 기본 브랜치에서 `Deploy demo to GitHub Pages`를 수동 실행하면 전체 검사·패키징을 통과한 `dist`를 배포합니다. `base: './'`와 hash 라우팅으로 저장소 하위 경로를 지원합니다.
 
