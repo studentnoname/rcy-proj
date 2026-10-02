@@ -2,12 +2,14 @@
 
 - 검토일: 2026-10-02 (Asia/Seoul)
 - 운영 주소: https://rcy-proj.web.app
+- 비공개 원격: https://github.com/studentnoname/rcy-proj
+- 원격 검증: [Check application #36977204092](https://github.com/studentnoname/rcy-proj/actions/runs/36977204092) 통과
 - 운영 구성: Firebase Hosting Spark + Supabase Free
 - 검토 범위: 프론트엔드, Repository, 브라우저 저장소, Supabase SQL/RLS·Edge Functions·Storage, Firebase 학습용 Functions·Rules, 빌드·배포 도구, GitHub Actions, 문서와 의존성 잠금 파일
 
 ## 결론
 
-검토 중 발견한 코드·환경·운영 문제 4건을 수정하거나 복구했다. 수정 후 루트와 Firebase Functions 의존성에서 알려진 취약점은 각각 0건이고, 단위·서버·SQL·브라우저 자동 검사 76개가 통과했다. 운영 사이트에서도 비로그인 사진 제출, 관리자 승인·반려, 반복 점수, 사진 비공개, 로그아웃 권한 회수와 200개 동시 조회를 직접 확인했다.
+검토 중 발견한 코드·환경·운영 문제 5건을 수정하거나 복구했다. 수정 후 루트와 Firebase Functions 의존성에서 알려진 취약점은 각각 0건이고, 단위·서버·SQL·브라우저 자동 검사 76개가 통과했다. 운영 사이트에서도 비로그인 사진 제출, 관리자 승인·반려, 반복 점수, 사진 비공개, 로그아웃 권한 회수와 200개 동시 조회를 직접 확인했다. 같은 검사를 비공개 GitHub 저장소의 `main`에서도 다시 실행해 통과했다.
 
 이번 결과는 검사 시점의 코드와 알려진 취약점 데이터에 대한 결과다. 알려지지 않은 취약점이나 향후 의존성 취약점까지 없음을 보증하지는 않는다.
 
